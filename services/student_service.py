@@ -17,18 +17,24 @@ def create_student(
 ):
     """Register a new student."""
 
+    if not register_number or not full_name or not department:
+        raise ValueError("Required student details are missing.")
+
     register_number = str(register_number).strip()
     full_name = str(full_name).strip()
     department = str(department).strip()
 
+    email = str(email).strip().lower() if email else None
+    section = str(section).strip() if section else None
+
     if not register_number or not full_name or not department:
-        raise ValueError("Required student details are missing.")
+        raise ValueError("Required student details cannot be empty.")
 
     try:
         semester = int(semester)
 
-        if semester < 1 or semester > 12:
-            raise ValueError("Semester must be between 1 and 12.")
+        if not 1 <= semester <= 12:
+            raise ValueError()
 
     except (TypeError, ValueError) as error:
         raise ValueError("Invalid semester value.") from error
@@ -115,7 +121,7 @@ def get_student_by_id(student_id):
 def search_students(keyword):
     """Search students by name or register number."""
 
-    keyword = str(keyword).strip()
+    keyword = str(keyword or "").strip()
 
     connection = get_connection()
 
@@ -159,10 +165,27 @@ def update_student(student_id, **updates):
 
     for field in ("register_number", "full_name", "department"):
         if field in updates:
+            if updates[field] is None:
+                raise ValueError(f"{field} cannot be empty.")
+
             updates[field] = str(updates[field]).strip()
 
             if not updates[field]:
                 raise ValueError(f"{field} cannot be empty.")
+
+    if "email" in updates:
+        updates["email"] = (
+            str(updates["email"]).strip().lower()
+            if updates["email"]
+            else None
+        )
+
+    if "section" in updates:
+        updates["section"] = (
+            str(updates["section"]).strip()
+            if updates["section"]
+            else None
+        )
 
     if "semester" in updates:
         try:
