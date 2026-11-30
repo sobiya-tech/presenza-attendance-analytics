@@ -1,3 +1,4 @@
+
 import os
 
 from flask import Flask, jsonify
@@ -12,6 +13,7 @@ from api.subjects import subject_bp
 from api.attendance import attendance_bp
 from api.analytics import analytics_bp
 from api.predictions import prediction_bp
+from api.reports import reports_bp
 
 
 # ==========================================
@@ -25,10 +27,7 @@ app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 CORS(app)
 
 
-# ==========================================
 # DATABASE INITIALIZATION
-# ==========================================
-
 initialize_database()
 
 
@@ -42,6 +41,7 @@ app.register_blueprint(subject_bp)
 app.register_blueprint(attendance_bp)
 app.register_blueprint(analytics_bp)
 app.register_blueprint(prediction_bp)
+app.register_blueprint(reports_bp)
 
 
 # ==========================================
