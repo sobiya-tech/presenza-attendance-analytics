@@ -1,5 +1,7 @@
 from flask import Blueprint, jsonify
 
+from config import MINIMUM_ATTENDANCE
+
 from services.analytics_service import (
     get_dashboard_summary,
     get_student_attendance_analytics,
@@ -66,6 +68,6 @@ def attendance_shortage():
     return jsonify({
         "success": True,
         "count": len(results),
-        "minimum_attendance": 75,
+        "minimum_attendance": MINIMUM_ATTENDANCE,
         "shortage_students": results
     }), 200
