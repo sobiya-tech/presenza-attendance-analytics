@@ -11,18 +11,62 @@ from database.db import get_connection
 VALID_STATUSES = {"Present", "Absent", "Late"}
 
 
-def mark_attendance(student_id, subject_id, attendance_date, status):
-    """Record attendance for a student and subject."""
+def validate_positive_id(value, field_name):
+    """Validate student or subject ID."""
 
-    if status not in VALID_STATUSES:
-        raise ValueError("Invalid attendance status.")
+    try:
+        value = int(value)
+
+        if value <= 0:
+            raise ValueError()
+
+        return value
+
+    except (TypeError, ValueError) as error:
+        raise ValueError(
+            f"Invalid {field_name}."
+        ) from error
+
+
+def validate_attendance_date(attendance_date):
+    """Validate attendance date format."""
+
+    if not isinstance(attendance_date, str):
+        raise ValueError(
+            "Date must follow YYYY-MM-DD format."
+        )
 
     try:
         datetime.strptime(attendance_date, "%Y-%m-%d")
-    except (TypeError, ValueError) as error:
+
+    except ValueError as error:
         raise ValueError(
             "Date must follow YYYY-MM-DD format."
         ) from error
+
+    if datetime.strptime(
+        attendance_date, "%Y-%m-%d"
+    ).strftime("%Y-%m-%d") != attendance_date:
+        raise ValueError(
+            "Invalid attendance date."
+        )
+
+
+def mark_attendance(student_id, subject_id, attendance_date, status):
+    """Record attendance for a student and subject."""
+
+    student_id = validate_positive_id(
+        student_id, "student ID"
+    )
+
+    subject_id = validate_positive_id(
+        subject_id, "subject ID"
+    )
+
+    validate_attendance_date(attendance_date)
+
+    if not isinstance(status, str) or status not in VALID_STATUSES:
+        raise ValueError("Invalid attendance status.")
 
     connection = get_connection()
 
@@ -68,6 +112,8 @@ def mark_attendance(student_id, subject_id, attendance_date, status):
 def get_attendance_by_date(attendance_date, subject_id=None):
     """Retrieve attendance records for a particular date."""
 
+    validate_attendance_date(attendance_date)
+
     connection = get_connection()
 
     try:
@@ -94,6 +140,10 @@ def get_attendance_by_date(attendance_date, subject_id=None):
             """, (attendance_date,))
 
         else:
+            subject_id = validate_positive_id(
+                subject_id, "subject ID"
+            )
+
             cursor.execute("""
                 SELECT
                     a.id,
@@ -123,6 +173,10 @@ def get_attendance_by_date(attendance_date, subject_id=None):
 def get_student_attendance(student_id, subject_id=None):
     """Retrieve attendance history for a student."""
 
+    student_id = validate_positive_id(
+        student_id, "student ID"
+    )
+
     connection = get_connection()
 
     try:
@@ -144,6 +198,10 @@ def get_student_attendance(student_id, subject_id=None):
             """, (student_id,))
 
         else:
+            subject_id = validate_positive_id(
+                subject_id, "subject ID"
+            )
+
             cursor.execute("""
                 SELECT
                     a.id,
@@ -167,6 +225,10 @@ def get_student_attendance(student_id, subject_id=None):
 
 def get_subject_attendance(subject_id):
     """Retrieve all attendance records for a subject."""
+
+    subject_id = validate_positive_id(
+        subject_id, "subject ID"
+    )
 
     connection = get_connection()
 
@@ -195,6 +257,10 @@ def get_subject_attendance(subject_id):
 
 def delete_attendance(attendance_id):
     """Delete an attendance record."""
+
+    attendance_id = validate_positive_id(
+        attendance_id, "attendance ID"
+    )
 
     connection = get_connection()
 
