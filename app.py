@@ -1,7 +1,7 @@
 
 import os
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 from flask_cors import CORS
 
 from config import PROJECT_NAME, PROJECT_VERSION
@@ -47,16 +47,9 @@ app.register_blueprint(reports_bp)
 # ==========================================
 # APPLICATION ROUTES
 # ==========================================
-
 @app.route("/", methods=["GET"])
 def home():
-    return jsonify({
-        "success": True,
-        "application": PROJECT_NAME,
-        "version": PROJECT_VERSION,
-        "message": "PRESENZA API is running."
-    }), 200
-
+    return render_template("index.html")
 
 @app.route("/health", methods=["GET"])
 def health_check():
