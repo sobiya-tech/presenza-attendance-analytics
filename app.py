@@ -50,6 +50,9 @@ app.register_blueprint(reports_bp)
 @app.route("/", methods=["GET"])
 def home():
     return render_template("index.html")
+@app.route("/students", methods=["GET"])
+def students_page():
+    return render_template("students.html")
 
 @app.route("/health", methods=["GET"])
 def health_check():
