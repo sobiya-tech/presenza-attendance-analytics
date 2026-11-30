@@ -10,11 +10,28 @@ from database.db import get_connection
 def create_subject(subject_code, subject_name, faculty_id=None):
     """Create a new subject."""
 
+    if not subject_code or not subject_name:
+        raise ValueError(
+            "Subject code and name are required."
+        )
+
     subject_code = str(subject_code).strip().upper()
     subject_name = str(subject_name).strip()
 
     if not subject_code or not subject_name:
-        raise ValueError("Subject code and name are required.")
+        raise ValueError(
+            "Subject code and name cannot be empty."
+        )
+
+    if faculty_id is not None:
+        try:
+            faculty_id = int(faculty_id)
+
+            if faculty_id <= 0:
+                raise ValueError()
+
+        except (TypeError, ValueError) as error:
+            raise ValueError("Invalid faculty ID.") from error
 
     connection = get_connection()
 
@@ -99,7 +116,7 @@ def get_subject_by_id(subject_id):
 def search_subjects(keyword):
     """Search subjects by code or name."""
 
-    keyword = str(keyword).strip()
+    keyword = str(keyword or "").strip()
 
     connection = get_connection()
 
@@ -140,13 +157,31 @@ def update_subject(subject_id, **updates):
 
     for field in ("subject_code", "subject_name"):
         if field in updates:
+
+            if updates[field] is None:
+                raise ValueError(
+                    f"{field} cannot be empty."
+                )
+
             updates[field] = str(updates[field]).strip()
 
             if not updates[field]:
-                raise ValueError(f"{field} cannot be empty.")
+                raise ValueError(
+                    f"{field} cannot be empty."
+                )
 
     if "subject_code" in updates:
         updates["subject_code"] = updates["subject_code"].upper()
+
+    if "faculty_id" in updates and updates["faculty_id"] is not None:
+        try:
+            updates["faculty_id"] = int(updates["faculty_id"])
+
+            if updates["faculty_id"] <= 0:
+                raise ValueError()
+
+        except (TypeError, ValueError) as error:
+            raise ValueError("Invalid faculty ID.") from error
 
     columns = ", ".join(
         f"{field} = ?" for field in updates
