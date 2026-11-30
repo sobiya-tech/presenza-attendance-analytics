@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="PRESENZA - Intelligent Attendance and Academic Analytics Platform">
+
+    <meta name="theme-color" content="#080d1b">
+
+    <title>PRESENZA | Intelligent Academic Analytics</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                <span>P</span>
+            </div>
+
+            <div class="brand-details">
+                <h2>PRESENZA</h2>
+                <span>INTELLIGENT CAMPUS</span>
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-content">
+
+            <div class="menu-group">
+
+                <p class="menu-heading">WORKSPACE</p>
+
+                <a href="#" class="menu-item active"
+                   data-page="dashboard">
+                    <span class="menu-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" class="menu-item"
+                   data-page="students">
+                    <span class="menu-icon">♙</span>
+                    <span>Students</span>
+                </a>
+
+                <a href="#" class="menu-item"
+                   data-page="faculty">
+                    <span class="menu-icon">♧</span>
+                    <span>Faculty</span>
+                </a>
+
+                <a href="#" class="menu-item"
+                   data-page="subjects">
+                    <span class="menu-icon">▤</span>
+                    <span>Subjects</span>
+                </a>
+
+                <a href="#" class="menu-item"
+                   data-page="attendance">
+                    <span class="menu-icon">◷</span>
+                    <span>Attendance</span>
+                </a>
+
+            </div>
+
+
+            <div class="menu-group">
+
+                <p class="menu-heading">INTELLIGENCE</p>
+
+                <a href="#" class="menu-item"
+                   data-page="analytics">
+                    <span class="menu-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="#" class="menu-item"
+                   data-page="predictions">
+                    <span class="menu-icon">⌁</span>
+                    <span>AI Predictions</span>
+                    <span class="menu-badge">AI</span>
+                </a>
+
+                <a href="#" class="menu-item"
+                   data-page="reports">
+                    <span class="menu-icon">▧</span>
+                    <span>Reports</span>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="system-card">
+
+                <div class="system-indicator">
+                    <span class="status-dot"></span>
+                    <span>System Status</span>
+                </div>
+
+                <strong>All Systems Operational</strong>
+
+                <small>PRESENZA Version 1.0.0</small>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+
+    <main class="main-content">
+
+
+        <!-- TOP NAVIGATION -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div class="page-heading">
+
+                    <span class="breadcrumb">
+                        WORKSPACE / OVERVIEW
+                    </span>
+
+                    <h1>Dashboard</h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    Live System
+                </div>
+
+                <div class="profile-area">
+
+                    <div class="profile-avatar">A</div>
+
+                    <div class="profile-details">
+                        <strong>Administrator</strong>
+                        <small>System Admin</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD CONTENT -->
+
+        <section class="dashboard-content">
+
+
+            <!-- WELCOME SECTION -->
+
+            <div class="welcome-section">
+
+                <div>
+
+                    <span class="welcome-label">
+                        ACADEMIC INTELLIGENCE PLATFORM
+                    </span>
+
+                    <h2>
+                        Academic Overview
+                        <span class="heading-accent">.</span>
+                    </h2>
+
+                    <p>
+                        Monitor attendance, analyze academic activity,
+                        and track institutional performance.
+                    </p>
+
+                </div>
+
+
+                <button class="refresh-button"
+                        id="refreshDashboard">
+
+                    <span>↻</span>
+                    Refresh Data
+
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <span>Total Students</span>
+
+                        <div class="stat-icon purple">
+                            ♙
+                        </div>
+
+                    </div>
+
+                    <h3 id="totalStudents">--</h3>
+
+                    <p>Registered students</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <span>Faculty Members</span>
+
+                        <div class="stat-icon blue">
+                            ♧
+                        </div>
+
+                    </div>
+
+                    <h3 id="totalFaculty">--</h3>
+
+                    <p>Registered faculty</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <span>Academic Subjects</span>
+
+                        <div class="stat-icon cyan">
+                            ▤
+                        </div>
+
+                    </div>
+
+                    <h3 id="totalSubjects">--</h3>
+
+                    <p>Available subjects</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <span>Attendance Rate</span>
+
+                        <div class="stat-icon green">
+                            ◷
+                        </div>
+
+                    </div>
+
+                    <h3 id="attendanceRate">--%</h3>
+
+                    <p>Overall attendance</p>
+
+                </article>
+
+
+            </div>
+
+
+            <!-- CHART SECTION -->
+
+            <div class="analytics-grid">
+
+
+                <article class="dashboard-card attendance-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="card-label">
+                                PERFORMANCE
+                            </span>
+
+                            <h3>Attendance Overview</h3>
+
+                            <p>Attendance record distribution</p>
+
+                        </div>
+
+                        <span class="card-tag">
+                            LIVE DATA
+                        </span>
+
+                    </div>
+
+
+                    <div class="chart-wrapper">
+
+                        <canvas id="attendanceChart"
+                                aria-label="Attendance overview chart">
+                        </canvas>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="dashboard-card distribution-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="card-label">
+                                ANALYTICS
+                            </span>
+
+                            <h3>Attendance Distribution</h3>
+
+                            <p>Present, absent and late records</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-wrapper">
+
+                        <canvas id="distributionChart"
+                                aria-label="Attendance distribution chart">
+                        </canvas>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+            <!-- ATTENDANCE SHORTAGE -->
+
+            <article class="dashboard-card shortage-section">
+
+
+                <div class="card-header shortage-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            STUDENT MONITORING
+                        </span>
+
+                        <h3>Attendance Shortage</h3>
+
+                        <p>
+                            Students who are below the required attendance.
+                        </p>
+
+                    </div>
+
+
+                    <span class="requirement-badge">
+                        Minimum Attendance: 75%
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>REGISTER NUMBER</th>
+
+                                <th>STUDENT NAME</th>
+
+                                <th>SUBJECT</th>
+
+                                <th>ATTENDANCE</th>
+
+                                <th>STATUS</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="shortageTable">
+
+                            <tr>
+
+                                <td colspan="5"
+                                    class="empty-message">
+
+                                    Loading attendance records...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+            </article>
+
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+
+                <div>
+                    <span class="status-dot"></span>
+                    PRESENZA Intelligent Analytics Platform
+                </div>
+
+                <p>
+                    Powered by Python, Flask & Machine Learning
+                </p>
+
+                <span>Version 1.0.0</span>
+
+            </footer>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+
+</body>
+                  </html>
