@@ -10,12 +10,15 @@ from database.db import get_connection
 def create_faculty(faculty_name, email, department):
     """Register a new faculty member."""
 
+    if not faculty_name or not email or not department:
+        raise ValueError("All faculty details are required.")
+
     faculty_name = str(faculty_name).strip()
     email = str(email).strip().lower()
     department = str(department).strip()
 
     if not faculty_name or not email or not department:
-        raise ValueError("All faculty details are required.")
+        raise ValueError("Faculty details cannot be empty.")
 
     connection = get_connection()
 
@@ -93,7 +96,7 @@ def get_faculty_by_id(faculty_id):
 def search_faculty(keyword):
     """Search faculty by name, email or department."""
 
-    keyword = str(keyword).strip()
+    keyword = str(keyword or "").strip()
 
     connection = get_connection()
 
@@ -136,6 +139,12 @@ def update_faculty(faculty_id, **updates):
 
     for field in allowed_fields:
         if field in updates:
+
+            if updates[field] is None:
+                raise ValueError(
+                    f"{field} cannot be empty."
+                )
+
             updates[field] = str(updates[field]).strip()
 
             if not updates[field]:
